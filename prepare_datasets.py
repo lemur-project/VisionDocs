@@ -5,13 +5,13 @@ import glob
 import fire
 from sklearn.model_selection import train_test_split
 from data_utils.mtd_dataset import MTDataset
-from data_utils.muscuts_dataset import MUSCUTSDataset
+from data_utils.triscore_dataset import TriScoreDataset
 from collections import defaultdict
 
 def analyze_label_distribution(ds_name, ds_dir, save_csv=True):
     if ds_name == "mtd":
         label_types = ["composer", "ensemble", "instruments"]
-    elif ds_name == "muscuts":
+    elif ds_name == "triscore":
         label_types = ["composer", "title", "instruments"]
     
     partitions = ["train", "val", "test"]
@@ -31,8 +31,8 @@ def analyze_label_distribution(ds_name, ds_dir, save_csv=True):
                     oversample=False,
                     show_info=False,
                 )
-            elif ds_name == "muscuts":
-                dataset = MUSCUTSDataset(
+            elif ds_name == "triscore":
+                dataset = TriScoreDataset(
                     root_dir=ds_dir,
                     input_modality="score",
                     label_type=label_type,
@@ -82,7 +82,7 @@ def retrieve_metadata_mtd(root_dir):
             })
     return pd.DataFrame(metadata)
 
-def retrieve_metadata_muscuts(root_dir):
+def retrieve_metadata_triscore(root_dir):
     files_data_path = os.path.join(root_dir,"files.lst")
     # read metadata
     with open(files_data_path, "r", encoding="utf-8") as f:
@@ -111,8 +111,8 @@ def create_partitions(dataset, root_dir, test_size):
     if dataset == "mtd":
         df = retrieve_metadata_mtd(root_dir)
         labels = ["ComposerID", "ThemeInstruments", "Ensemble", "Polyphony"]
-    elif dataset == "muscuts":
-        df = retrieve_metadata_muscuts(root_dir)
+    elif dataset == "triscore":
+        df = retrieve_metadata_triscore(root_dir)
         labels = ["composer", "title", "instruments"]
 
     
@@ -163,14 +163,14 @@ def create_partitions(dataset, root_dir, test_size):
                 for idx, row in partition.iterrows():
                     if dataset == "mtd":
                         f.write(row["MTDID"] + "\n")
-                    elif dataset == "muscuts":
+                    elif dataset == "triscore":
                         f.write(row["file_path"] + "\n")
 
     print("Partitions saved!")
 
-def prepare_dataset(dataset="muscuts", test_size=0.2):
+def prepare_dataset(dataset="triscore", test_size=0.2):
     datasets_dirs = {
-        "muscuts": os.environ.get("TRISCORE_ROOT", "data/MUSCUTS"),
+        "triscore": os.environ.get("TRISCORE_ROOT", "data/TriScore"),
         "mtd": os.environ.get("MTD_ROOT", "data/MTD_KERN"),
     }
     

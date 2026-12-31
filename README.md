@@ -14,7 +14,7 @@ The repository is a standalone source-code snapshot. No clone or import from the
 
 | Dataset | CLI name | Targets |
 | --- | --- | --- |
-| TriScore | `muscuts` | `composer`, `instruments`, `title` |
+| TriScore | `triscore` | `composer`, `instruments`, `title` |
 | MTD | `mtd` | `composer`, `instruments`, `ensemble` |
 
 - **Frozen:** MuSViT backbone fixed; train the two-layer classification head (dropout 0.3).
@@ -55,7 +55,7 @@ Place the datasets under the following paths, or set `TRISCORE_ROOT` and `MTD_RO
 
 ```text
 data/
-├── MUSCUTS/                         # TriScore
+├── TriScore/
 │   ├── partitions/
 │   │   ├── composer/{train,val,test}.lst
 │   │   ├── instruments/{train,val,test}.lst
@@ -73,7 +73,7 @@ data/
 ```
 
 ```bash
-export TRISCORE_ROOT=/path/to/MUSCUTS
+export TRISCORE_ROOT=/path/to/TriScore
 export MTD_ROOT=/path/to/MTD_KERN
 ```
 
@@ -108,7 +108,7 @@ weights/MusViT/MusViT-<target>-<dataset>-lp-best.ckpt
 To inspect missing audio/symbolic checkpoints and print the local training commands:
 
 ```bash
-python prepare_reference_checkpoints.py --dataset muscuts --label_type composer
+python prepare_reference_checkpoints.py --dataset triscore --label_type composer
 ```
 
 To train missing checkpoints locally, including PaliGemma for the reference system:
@@ -125,13 +125,13 @@ From the repository root:
 
 ```bash
 # Frozen backbone + trained classification head, followed by multimodal projection
-bash musvit_frozen.sh muscuts composer
+bash musvit_frozen.sh triscore composer
 
 # Full MuSViT fine-tuning, followed by multimodal projection
-bash musvit_ft.sh muscuts composer
+bash musvit_ft.sh triscore composer
 
 # Optional: train only the frozen-backbone classification head (Table 4)
-bash musvit_lp.sh muscuts composer
+bash musvit_lp.sh triscore composer
 ```
 
 The frozen and full wrappers automatically train the corresponding MuSViT checkpoint if it is missing. The two conditions use distinct checkpoint names and cache directories. The frozen head uses 50 maximum epochs as specified in the paper. Audio and symbolic reference checkpoints must exist before running the multimodal pipeline.
@@ -145,7 +145,7 @@ bash run_all.sh
 To run the PaliGemma reference system (Tables 5–6), after preparing its checkpoint:
 
 ```bash
-bash run_reference.sh muscuts composer
+bash run_reference.sh triscore composer
 ```
 
 Each reference or MuSViT run writes `results.json`, extracted triplet caches and `projection.pt` under a separate `cache/<dataset>_<target>_<variant>/` directory. MuSViT runs also save the projected test space for t-SNE. To force a fresh extraction, remove or move only the relevant cache directory. Legacy caches without class-name mappings must be regenerated.
@@ -168,7 +168,7 @@ The source ZIP did not contain the original checkpoints, partitions, environment
 
 ## 5. Generate Figure 2 (t-SNE)
 
-After running `bash musvit_ft.sh muscuts composer`:
+After running `bash musvit_ft.sh triscore composer`:
 
 ```bash
 bash run_tsne_musvit.sh

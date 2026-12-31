@@ -28,7 +28,7 @@ Expected cache files (produced by run_pipeline.py --variant ...):
 Example
 -------
     python tsne_analysis_musvit.py \\
-        --dataset muscuts --label composer \\
+        --dataset triscore --label composer \\
         --cache_root cache \\
         --conditions RAW_LP PROJ_LP RAW_FT PROJ_FT \\
         --title "TriScore - Composer - MusViT LP vs FT" \\
@@ -298,7 +298,7 @@ def parse_args() -> argparse.Namespace:
         description="t-SNE comparison of MusViT frozen (LP) vs fine-tuned (FT), raw and projected.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
-    parser.add_argument("--dataset", required=True, choices=["muscuts", "mtd"])
+    parser.add_argument("--dataset", required=True, choices=["triscore", "mtd"])
     parser.add_argument("--label", required=True, help="e.g. composer, instruments, title, ensemble")
     parser.add_argument("--cache_root", default="cache")
     parser.add_argument("--conditions", nargs="+", required=True,

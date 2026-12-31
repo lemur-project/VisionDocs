@@ -17,7 +17,7 @@ mkdir -p "${FIGURES_DIR}"
 
 echo "TriScore - Composer: MusViT fine-tuneado + proyectado (espacio final)"
 "${PYTHON_BIN}" "${TSNE_SCRIPT}" \
-  --dataset muscuts --label composer \
+  --dataset triscore --label composer \
   --cache_root "${CACHE_ROOT}" \
   --conditions PROJ_FT \
   --n_classes 6 \

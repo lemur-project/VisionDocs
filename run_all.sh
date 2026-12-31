@@ -2,8 +2,8 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 for target in composer instruments title; do
-  bash musvit_frozen.sh muscuts "$target"
-  bash musvit_ft.sh muscuts "$target"
+  bash musvit_frozen.sh triscore "$target"
+  bash musvit_ft.sh triscore "$target"
 done
 for target in composer instruments ensemble; do
   bash musvit_frozen.sh mtd "$target"

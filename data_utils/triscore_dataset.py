@@ -9,7 +9,7 @@ import json
 
 from data_utils.data_preprocessing import preprocess_audio, NUM_FREQ_BINS
 
-class MUSCUTSDataset(Dataset):
+class TriScoreDataset(Dataset):
     def __init__(
         self,
         root_dir: str,

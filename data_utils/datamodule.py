@@ -1,7 +1,7 @@
 from torch.utils.data import DataLoader
 from pytorch_lightning import LightningDataModule
 from data_utils.mtd_dataset import MTDataset
-from data_utils.muscuts_dataset import MUSCUTSDataset
+from data_utils.triscore_dataset import TriScoreDataset
 from collections import defaultdict
 import random
 from torch.utils.data import Subset
@@ -123,9 +123,9 @@ class DataModule(LightningDataModule):
                 )
                 if not hasattr(self, "num_classes"):
                     self.num_classes = len(self.test_ds.unique_labels)
-        elif self.ds_name == "muscuts":
+        elif self.ds_name == "triscore":
             if stage == "fit" or stage is None:
-                self.train_ds = MUSCUTSDataset(
+                self.train_ds = TriScoreDataset(
                     root_dir=self.root_dir,
                     label_type=self.label_type,
                     input_modality=self.input_modality,
@@ -135,7 +135,7 @@ class DataModule(LightningDataModule):
                     show_info=self.show_info,
                     encoder_name=self.encoder_name
                 )
-                self.val_ds = MUSCUTSDataset(
+                self.val_ds = TriScoreDataset(
                     root_dir=self.root_dir,
                     label_type=self.label_type,
                     input_modality=self.input_modality,
@@ -147,7 +147,7 @@ class DataModule(LightningDataModule):
                 )
                 self.num_classes = len(self.train_ds.unique_labels)
             if stage == "test" or stage is None:
-                self.test_ds = MUSCUTSDataset(
+                self.test_ds = TriScoreDataset(
                     root_dir=self.root_dir,
                     label_type=self.label_type,
                     input_modality=self.input_modality,

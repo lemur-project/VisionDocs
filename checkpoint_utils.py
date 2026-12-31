@@ -48,7 +48,7 @@ class SelectedEncoderConfig:
     baseline for that modality via load_frozen_backbone(), which resolves
     a different checkpoint filename (see resolve_frozen_ckpt_path). The
     `method` / `lora_*` fields are ignored in that path."""
-    dataset: str          # "muscuts" (TriScore) | "mtd"
+    dataset: str          # "triscore" | "mtd"
     label_type: str       # "composer" | "instruments" | "title" | "ensemble"
     encoder_name: str      # key in ENCODERS, e.g. "MERT"
     method: Method = "full"

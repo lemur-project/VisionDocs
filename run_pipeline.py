@@ -244,7 +244,7 @@ def main():
     total_start = time.time()
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--dataset", required=True, choices=["muscuts", "mtd"])
+    parser.add_argument("--dataset", required=True, choices=["triscore", "mtd"])
     parser.add_argument("--label_type", required=True)
     parser.add_argument("--cache_dir", required=True)
     parser.add_argument("--device", default="cuda")
@@ -299,7 +299,7 @@ def main():
     args = parser.parse_args()
     if args.three_way_ablation and not args.legacy_protocol:
         parser.error("--three_way_ablation is legacy-only. Run each MuSViT variant separately for the paper.")
-    if args.dataset == "muscuts" and args.label_type not in {"composer", "instruments", "title"}:
+    if args.dataset == "triscore" and args.label_type not in {"composer", "instruments", "title"}:
         parser.error("Invalid TriScore target.")
     if args.dataset == "mtd" and args.label_type not in {"composer", "instruments", "ensemble"}:
         parser.error("Invalid MTD target.")

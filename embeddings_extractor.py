@@ -16,7 +16,7 @@ label_type, partition), using EITHER:
 
 Design choice
 -------------
-The provided `MUSCUTSDataset` / `MTDataset` classes are single-modality:
+The provided `TriScoreDataset` / `MTDataset` classes are single-modality:
 you instantiate one dataset per modality with the SAME (label_type,
 partition), and they load metadata from the SAME partition file — so rows
 are aligned. However, to avoid relying on positional-order guarantees
@@ -24,7 +24,7 @@ are aligned. However, to avoid relying on positional-order guarantees
 stable across independent instantiations), we align triplets explicitly by
 an excerpt-level ID:
 
-    - MUSCUTS (TriScore) -> row["file_path"]   (unique per excerpt)
+    - TriScore -> row["file_path"]   (unique per excerpt)
     - MTD               -> row["MTDID"]        (unique per theme/excerpt)
 
 For each modality we build a dict {id: (raw_embedding, label)}, then take
@@ -52,17 +52,17 @@ from checkpoint_utils import (
 # --------------------------------------------------------------------- #
 # >>> ADJUST THESE IMPORTS to your actual project layout <<<
 # --------------------------------------------------------------------- #
-from data_utils.muscuts_dataset import MUSCUTSDataset
+from data_utils.triscore_dataset import TriScoreDataset
 from data_utils.mtd_dataset import MTDataset
 from data_utils.data_preprocessing import resample_audio
 
 ID_COLUMN = {
-    "muscuts": "file_path",
+    "triscore": "file_path",
     "mtd": "MTDID",
 }
 
 DATASET_CLS = {
-    "muscuts": MUSCUTSDataset,
+    "triscore": TriScoreDataset,
     "mtd": MTDataset,
 }
 
@@ -108,14 +108,14 @@ def _build_single_modality_dataset(ds_name: str, label_type: str, partition: str
 
     if ds_name == "mtd":
         kwargs["label_type"] = label_type
-    else:  # muscuts
+    else:  # triscore
         kwargs["label_type"] = label_type
     return ds_cls(**kwargs)
 
 
 # Fill these in (or pass root dirs through `extract_triplets(..., root_dir=...)`)
 _DATASET_ROOTS = {
-    "muscuts": os.environ.get("TRISCORE_ROOT", "data/MUSCUTS"),
+    "triscore": os.environ.get("TRISCORE_ROOT", "data/TriScore"),
     "mtd": os.environ.get("MTD_ROOT", "data/MTD_KERN"),
 }
 
@@ -199,7 +199,7 @@ def _configure_model_for_dataset(
     Configure dataset-specific preprocessing.
 
     Currently only MuSViT requires special handling:
-    - MUSCUTS/TriScore: original resize to 1024x1024
+    - TriScore: original resize to 1024x1024
     - MTD: preserve aspect ratio + white padding + patch mask
     """
 

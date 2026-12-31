@@ -6,30 +6,30 @@ claiming exact reproduction. These values are retained from the source ZIP.
 """
 from checkpoint_utils import SelectedEncoderConfig
 
-# dataset key must match finetune.py's --dataset value ("muscuts" == TriScore)
+# dataset key must match finetune.py's --dataset value ("triscore")
 # label_type key must match finetune.py's --label_type value
 
 SELECTED = {
-    "muscuts": {
+    "triscore": {
         "instruments": {
-            "audio": SelectedEncoderConfig("muscuts", "instruments", "Wav2Vec2", "lora",
+            "audio": SelectedEncoderConfig("triscore", "instruments", "Wav2Vec2", "lora",
                                             lora_r=2, lora_alpha=4, lora_dropout=0.1),
-            "image": SelectedEncoderConfig("muscuts", "instruments", "PaliGemma", "lora",
+            "image": SelectedEncoderConfig("triscore", "instruments", "PaliGemma", "lora",
                                             lora_r=8, lora_alpha=32, lora_dropout=0.1),
-            "score": SelectedEncoderConfig("muscuts", "instruments", "GraphCodeBERT", "lora",
+            "score": SelectedEncoderConfig("triscore", "instruments", "GraphCodeBERT", "lora",
                                             lora_r=4, lora_alpha=16, lora_dropout=0.1),
         },
         "composer": {
-            "audio": SelectedEncoderConfig("muscuts", "composer", "MERT", "full"),
-            "image": SelectedEncoderConfig("muscuts", "composer", "PaliGemma", "lora",
+            "audio": SelectedEncoderConfig("triscore", "composer", "MERT", "full"),
+            "image": SelectedEncoderConfig("triscore", "composer", "PaliGemma", "lora",
                                             lora_r=8, lora_alpha=32, lora_dropout=0.1),
-            "score": SelectedEncoderConfig("muscuts", "composer", "RoBERTa", "full"),
+            "score": SelectedEncoderConfig("triscore", "composer", "RoBERTa", "full"),
         },
         "title": {
-            "audio": SelectedEncoderConfig("muscuts", "title", "Wav2Vec2", "full"),
-            "image": SelectedEncoderConfig("muscuts", "title", "PaliGemma", "lora",
+            "audio": SelectedEncoderConfig("triscore", "title", "Wav2Vec2", "full"),
+            "image": SelectedEncoderConfig("triscore", "title", "PaliGemma", "lora",
                                             lora_r=8, lora_alpha=32, lora_dropout=0.1),
-            "score": SelectedEncoderConfig("muscuts", "title", "GraphCodeBERT", "lora",
+            "score": SelectedEncoderConfig("triscore", "title", "GraphCodeBERT", "lora",
                                             lora_r=4, lora_alpha=16, lora_dropout=0.1),
         },
     },
@@ -61,46 +61,46 @@ SELECTED = {
 }
 
 CUSTOM = {
-    "muscuts": {
+    "triscore": {
         "composer": {
             "musvit_frozen": {
-                "audio": (SelectedEncoderConfig("muscuts", "composer", "MERT", "full"), "adapted"),
-                "image": (SelectedEncoderConfig("muscuts", "composer", "MusViT", "full"), "frozen"),
-                "score": (SelectedEncoderConfig("muscuts", "composer", "RoBERTa", "full"), "adapted"),
+                "audio": (SelectedEncoderConfig("triscore", "composer", "MERT", "full"), "adapted"),
+                "image": (SelectedEncoderConfig("triscore", "composer", "MusViT", "full"), "frozen"),
+                "score": (SelectedEncoderConfig("triscore", "composer", "RoBERTa", "full"), "adapted"),
             },
             "musvit_finetuned": {
-                "audio": (SelectedEncoderConfig("muscuts", "composer", "MERT", "full"), "adapted"),
-                "image": (SelectedEncoderConfig("muscuts", "composer", "MusViT", "full"), "adapted"),
-                "score": (SelectedEncoderConfig("muscuts", "composer", "RoBERTa", "full"), "adapted"),
+                "audio": (SelectedEncoderConfig("triscore", "composer", "MERT", "full"), "adapted"),
+                "image": (SelectedEncoderConfig("triscore", "composer", "MusViT", "full"), "adapted"),
+                "score": (SelectedEncoderConfig("triscore", "composer", "RoBERTa", "full"), "adapted"),
             },
         },
         "instruments": {
             "musvit_frozen": {
-                "audio": (SelectedEncoderConfig("muscuts", "instruments", "Wav2Vec2", "lora",
+                "audio": (SelectedEncoderConfig("triscore", "instruments", "Wav2Vec2", "lora",
                                                  lora_r=2, lora_alpha=4, lora_dropout=0.1), "adapted"),
-                "image": (SelectedEncoderConfig("muscuts", "instruments", "MusViT", "full"), "frozen"),
-                "score": (SelectedEncoderConfig("muscuts", "instruments", "GraphCodeBERT", "lora",
+                "image": (SelectedEncoderConfig("triscore", "instruments", "MusViT", "full"), "frozen"),
+                "score": (SelectedEncoderConfig("triscore", "instruments", "GraphCodeBERT", "lora",
                                                  lora_r=4, lora_alpha=16, lora_dropout=0.1), "adapted"),
             },
             "musvit_finetuned": {
-                "audio": (SelectedEncoderConfig("muscuts", "instruments", "Wav2Vec2", "lora",
+                "audio": (SelectedEncoderConfig("triscore", "instruments", "Wav2Vec2", "lora",
                                                  lora_r=2, lora_alpha=4, lora_dropout=0.1), "adapted"),
-                "image": (SelectedEncoderConfig("muscuts", "instruments", "MusViT", "full"), "adapted"),
-                "score": (SelectedEncoderConfig("muscuts", "instruments", "GraphCodeBERT", "lora",
+                "image": (SelectedEncoderConfig("triscore", "instruments", "MusViT", "full"), "adapted"),
+                "score": (SelectedEncoderConfig("triscore", "instruments", "GraphCodeBERT", "lora",
                                                  lora_r=4, lora_alpha=16, lora_dropout=0.1), "adapted"),
             },
         },
         "title": {
             "musvit_frozen": {
-                "audio": (SelectedEncoderConfig("muscuts", "title", "Wav2Vec2", "full"), "adapted"),
-                "image": (SelectedEncoderConfig("muscuts", "title", "MusViT", "full"), "frozen"),
-                "score": (SelectedEncoderConfig("muscuts", "title", "GraphCodeBERT", "lora",
+                "audio": (SelectedEncoderConfig("triscore", "title", "Wav2Vec2", "full"), "adapted"),
+                "image": (SelectedEncoderConfig("triscore", "title", "MusViT", "full"), "frozen"),
+                "score": (SelectedEncoderConfig("triscore", "title", "GraphCodeBERT", "lora",
                                                  lora_r=4, lora_alpha=16, lora_dropout=0.1), "adapted"),
             },
             "musvit_finetuned": {
-                "audio": (SelectedEncoderConfig("muscuts", "title", "Wav2Vec2", "full"), "adapted"),
-                "image": (SelectedEncoderConfig("muscuts", "title", "MusViT", "full"), "adapted"),
-                "score": (SelectedEncoderConfig("muscuts", "title", "GraphCodeBERT", "lora",
+                "audio": (SelectedEncoderConfig("triscore", "title", "Wav2Vec2", "full"), "adapted"),
+                "image": (SelectedEncoderConfig("triscore", "title", "MusViT", "full"), "adapted"),
+                "score": (SelectedEncoderConfig("triscore", "title", "GraphCodeBERT", "lora",
                                                  lora_r=4, lora_alpha=16, lora_dropout=0.1), "adapted"),
             },
         },

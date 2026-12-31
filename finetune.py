@@ -22,7 +22,7 @@ def main(
 ):
     datasets_dirs = {
         "mtd":     os.environ.get("MTD_ROOT", "data/MTD_KERN"),
-        "muscuts": os.environ.get("TRISCORE_ROOT", "data/MUSCUTS"),
+        "triscore": os.environ.get("TRISCORE_ROOT", "data/TriScore"),
     }
     dataset_dir    = datasets_dirs[dataset_name]
     effective_lora = bool(use_lora or use_qlora)
@@ -79,7 +79,7 @@ if __name__ == "__main__":
     # Required
     parser.add_argument(
         "--dataset", type=str, required=True,
-        choices=["mtd", "muscuts"],
+        choices=["mtd", "triscore"],
         help="Dataset name.",
     )
     parser.add_argument(
