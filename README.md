@@ -92,7 +92,7 @@ Only the eight encoder implementations used by the selected workshop and referen
 | MTD | Instrument | Wav2Vec2 (QLoRA) | GraphCodeBERT (LoRA) |
 | MTD | Ensemble | MERT (full) | SentenceTransformer (QLoRA) |
 
-These selections come from the supplied source configuration, not an explicit encoder table in the workshop paper. Verify against original checkpoints. The image branch is MuSViT (frozen/full), or PaliGemma for the reference system.
+The image branch is MuSViT (frozen/full), or PaliGemma for the reference system.
 
 ## 2. Prepare reference audio and symbolic encoders
 
