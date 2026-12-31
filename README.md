@@ -2,7 +2,7 @@
 
 **WACV Workshops 2027 (WACVW 2027)**
 
-Eliseo Fuentes-Martinez · Antonio Rios-Vila · Jorge Calvo-Zaragoza · Antonio Javier Gallego
+Eliseo Fuentes-Martinez, Antonio Rios-Vila, Jorge Calvo-Zaragoza & Antonio Javier Gallego
 
 University of Alicante, LEMUR project
 
