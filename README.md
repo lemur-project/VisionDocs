@@ -201,11 +201,13 @@ The included synthetic tests exercise the train-gallery evaluation and split val
 ## Citation and acknowledgements
 
 ```bibtex
-@inproceedings{fuentesmartinez2027musvitmultimodal,
-  title     = {Does a foundation visual model improve multimodal music score representation?},
-  author    = {Fuentes-Martinez, Eliseo and Rios-Vila, Antonio and Calvo-Zaragoza, Jorge and Gallego, Antonio Javier},
-  booktitle = {IEEE/CVF Winter Conference on Applications of Computer Vision Workshops (WACVW)},
-  year      = {2027}
+@InProceedings{Fuentes-Martinez_2027_WACV,
+    author    = {Fuentes-Martinez, Eliseo and Rios-Vila, Antonio and Calvo-Zaragoza, Jorge and Gallego, Antonio Javier},
+    title     = {Does a foundation visual model improve multimodal music score representation?},
+    booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) Workshops},
+    month     = {January},
+    year      = {2027},
+    pages     = {820-828}
 }
 ```
 
