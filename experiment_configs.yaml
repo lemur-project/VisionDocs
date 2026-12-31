@@ -1,0 +1,7 @@
+parameters:
+  layer_selection: -1
+experiments:
+  1: {classifier: knn, finetuning: false}
+  2: {classifier: mlp, finetuning: false}
+  3: {classifier: mlp+knn, finetuning: false}
+  4: {classifier: ft-model, finetuning: true}

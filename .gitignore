@@ -1,0 +1,47 @@
+# Python and tools
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+.DS_Store
+*.egg-info/
+build/
+dist/
+
+# Credentials (authenticate outside the repository)
+.env
+.env.*
+!.env.example
+.netrc
+*.pem
+*.key
+
+# External inputs and generated outputs
+/data/
+/MTD_KERN*/
+/MUSCUTS*/
+/weights*/
+/checkpoints/
+/cache/
+/results/
+/logs/
+/logs_csv/
+/run_logs/
+/lightning_logs/
+/wandb/
+/tsne_figures/
+*.ckpt
+*.pth
+*.pt
+*.safetensors
+*.bin
+*.npz
+*.npy
+*.pkl
+*.log

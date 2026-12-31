@@ -1,0 +1,27 @@
+# Install matching torch, torchvision and torchaudio builds for your CUDA version.
+torch
+torchvision
+torchaudio
+PyYAML
+pandas
+fire
+pdf2image
+numpy
+librosa==0.10.2.post1
+pytorch-lightning
+transformers
+huggingface_hub
+peft
+bitsandbytes
+accelerate
+sentencepiece
+protobuf
+safetensors
+scikit-learn
+matplotlib
+Pillow
+tqdm
+torchinfo
+wandb
+# MERT remote model code may use nnAudio.
+nnAudio
